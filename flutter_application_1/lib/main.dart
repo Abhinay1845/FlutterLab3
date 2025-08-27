@@ -4,23 +4,25 @@ void main() {
   runApp(MyApp());
 }
 
-class Product {
+class Student {
   String name;
-  double price;
-  int quantity;
-  Product({required this.name,required this.price,required this.quantity});
+  double cgpa;
+  int id;
+  String dept;
+
+  Student({required this.name,required this.cgpa,required this.id, required this.dept});
 }
 
 class MyApp extends StatelessWidget {
    MyApp({super.key});
 
-  final List<Product> productList = [
-    Product(name: "Ring 1", price: 70000, quantity: 6),
-    Product(name: "Ring 2", price: 70000, quantity: 6),
-    Product(name: "Ring 3", price: 70000, quantity: 6),
-    Product(name: "Bracelet 1", price: 70000, quantity: 6),
-    Product(name: "Chain 1", price: 70000, quantity: 6),
-    Product(name: "Chain 2", price: 70000, quantity: 6),
+  final List<Student> productList = [
+    Student(name: "Nikhil", cgpa: 7.6, id: 503, dept: "CSE"),
+    Student(name: "John", cgpa: 9.5, id: 501, dept: "CSE"),
+    Student(name: "Anurag", cgpa: 9.8, id: 103, dept: "ECE"),
+    Student(name: "Nawaz", cgpa: 6.5, id: 201,dept: "Mech"),
+    Student(name: "Abhinay", cgpa: 8.5, id: 202, dept: "Civil"),
+    Student(name: "Charan", cgpa: 8.8, id: 102, dept: "ECE"),
   ];
 
   @override
@@ -42,7 +44,7 @@ class MyApp extends StatelessWidget {
                     child: Text(product.name[0]),
                   ),
                   title: Text(product.name),
-                  subtitle: Text("₹${product.price}, Qunatity:${product.quantity}"),
+                  subtitle: Text("CGPA:${product.cgpa}, Department:${product.dept}"),
                   trailing: TextButton(
                     style: TextButton.styleFrom(
                       backgroundColor: Colors.blue,
@@ -52,15 +54,15 @@ class MyApp extends StatelessWidget {
                       showDialog(
                         context: context, 
                         builder: (context) => AlertDialog(
-                          title: Text("Product Order Form"),
-                          content: Text("${product.name} order is placed."),
+                          title: Text("Compose Mail"),
+                          content: Text("Write mail to ${product.name}"),
                           actions: [
                             TextButton(onPressed: () => Navigator.pop(context), child: Text("Ok"))
                           ],
                         )
                       );
                     }, 
-                    child: Text("Place Order")),
+                    child: Text("Send Mail")),
                     onTap: (){
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
